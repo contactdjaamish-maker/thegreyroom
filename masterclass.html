@@ -290,6 +290,27 @@
 
   .poster{display:block;width:100%;height:auto;border-bottom:1px solid var(--line);}
 
+  /* poster carousel - scroll-snap does the swiping, JS only moves the dots */
+  .carousel{position:relative;border-bottom:1px solid var(--line);}
+  .car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+             scrollbar-width:none;-ms-overflow-style:none;}
+  .car-track::-webkit-scrollbar{display:none;}
+  .car-track img{flex:0 0 100%;width:100%;height:auto;display:block;scroll-snap-align:center;}
+  .car-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;
+           display:flex;align-items:center;justify-content:center;cursor:pointer;
+           background:rgba(5,5,5,.55);color:var(--ink);border:1px solid rgba(242,241,237,.3);
+           font-family:var(--mono);font-size:13px;line-height:1;padding:0;
+           transition:background .15s linear;}
+  .car-nav:hover{background:rgba(5,5,5,.85);}
+  .car-nav[disabled]{opacity:.25;cursor:default;}
+  .car-prev{left:10px;} .car-next{right:10px;}
+  .car-dots{display:flex;gap:7px;justify-content:center;align-items:center;
+            padding:11px 0;background:var(--black);}
+  .car-dots button{width:7px;height:7px;padding:0;border:1px solid var(--ink);
+                   background:transparent;cursor:pointer;border-radius:0;}
+  .car-dots button[aria-current="true"]{background:var(--ink);}
+  @media (hover:none){.car-nav{display:none;}}
+
   /* what the session covers - reuses the .week row from the brochures */
   .covers{margin-top:20px;border-top:1px solid var(--line);}
   .covers .week:first-of-type{border-top:0;}
@@ -321,7 +342,7 @@
     <p class="stand">Three different things, not three names for one thing. One is
       taught, one is a night on the decks, one is a day of making. All of them
       at The Grey Room.</p>
-    <div class="spec"><div><b>Masterclass</b><span>Date to come</span></div><div><b>Open Decks</b><span>31 Dec</span></div><div><b>Open Collab Days</b><span>Date to come</span></div><div><b>Where</b><span><a class="maplink" href="https://maps.app.goo.gl/BFbsn7bd8b5uBPsE7" target="_blank" rel="noopener">Gurugram</a></span></div></div>
+    <div class="spec"><div><b>Masterclass</b><span>Date to come</span></div><div><b>Open Decks</b><span>25 Dec &middot; 31 Dec</span></div><div><b>Open Collab Days</b><span>Date to come</span></div><div><b>Where</b><span><a class="maplink" href="https://maps.app.goo.gl/BFbsn7bd8b5uBPsE7" target="_blank" rel="noopener">Gurugram</a></span></div></div>
   </div>
   </div>
 
@@ -369,11 +390,31 @@
 
   <section id="open-decks">
     <div class="sec-head"><h2>Open Decks</h2><span class="fill"></span>
-      <span class="tag">Thursday 31 December</span></div>
+      <span class="tag">Friday 25 December</span></div>
     <div class="mc">
-      <img class="poster" src="open-decks-31-dec.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt="Open Decks &mdash; New Era, 31 Dec at The Grey Room">
+      <div class="carousel" data-carousel><div class="car-track"><img src="open-decks-25-dec.jpg" width="1000" height="1250" decoding="async" loading="eager" alt="Christmas in Pajamas, 25 Dec &mdash; 1 of 4"><img src="open-decks-25-dec-2.jpg" width="1000" height="1250" decoding="async" loading="lazy" alt="Christmas in Pajamas, 25 Dec &mdash; 2 of 4"><img src="open-decks-25-dec-3.jpg" width="1000" height="1250" decoding="async" loading="lazy" alt="Christmas in Pajamas, 25 Dec &mdash; 3 of 4"><img src="open-decks-25-dec-4.jpg" width="1000" height="1250" decoding="async" loading="lazy" alt="Christmas in Pajamas, 25 Dec &mdash; 4 of 4"></div><button type="button" class="car-nav car-prev" aria-label="Previous poster">&larr;</button><button type="button" class="car-nav car-next" aria-label="Next poster">&rarr;</button><div class="car-dots"><button type="button" aria-label="Poster 1" aria-current="true"></button><button type="button" aria-label="Poster 2"></button><button type="button" aria-label="Poster 3"></button><button type="button" aria-label="Poster 4"></button></div></div>
       <div class="mc-top">
-        <span class="mc-when">Next &middot; Thursday 31 December</span>
+        <span class="mc-when">Next &middot; Friday 25 December</span>
+        <h3>Christmas in Pajamas</h3>
+        <p class="mc-with">Our part of Mistletoe Mischief, with Sonic Bloom</p>
+      </div>
+      <div class="mc-body">
+        <div class="mc-facts"><div><b>Date</b><span>Friday 25 Dec 2026</span></div><div><b>Time</b><span>12PM onwards</span></div><div><b>Where</b><span>D9 &middot; Vasant Kunj, New Delhi</span></div><div><b>Entry</b><span>RSVP only &middot; on District</span></div></div>
+        <p class="addr"><span>D9, Vasant Kunj, New Delhi &mdash; not at the studio for this one</span></p>
+        <p>Mistletoe Mischief runs all day at D9. Christmas in Pajamas is our part of it &mdash; the decks. Sonic Bloom invites NOTINMYHOUZE, and it goes from brunch to sundown. Come dressed for it, dressing gown and all.</p>
+        <div class="covers"><div class="week"><span class="no">Brunch &middot; 12PM</span><div><h4>Cassette set by Past Perfect, and an art showcase by Nikita &amp; montyislive</h4></div></div><div class="week"><span class="no">Sundowner &middot; 3PM</span><div><h4>DJ and vinyl sets &mdash; Aamish, ELCOR b2b NKT, Dfault on vinyl, Direct Drive on vinyl, more to come</h4></div></div><div class="week"><span class="no">Workshop &middot; 4PM</span><div><h4>Everything Is MIDI with Navendu &mdash; build a DIY MIDI/DJ controller and turn objects, plants, food and people into instruments</h4></div></div><div class="week"><span class="no">Curated by</span><div><h4>Kaladhara and MNCH &middot; with The Grey Room, Afterglow and Circle</h4></div></div></div>
+        <p class="after">Entry is by RSVP only and it goes through District, not us &mdash; the button below takes you there.</p>
+      </div>
+    </div>
+    <div class="also" style="margin-top:18px;">
+      <div class="also-body">
+        <p class="also-tag">Tickets on District</p>
+        <a class="also-btn" href="https://district.in/events/d9-x-the-greyroom-presents-mistletoe-mischief-xmas-celebration-vasant-kunj-dec25-2026-buy-tickets" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:block;">RSVP on District &rarr;</a>
+      </div>
+    </div>
+    <div class="mc" style="margin-top:26px;">
+      <div class="mc-top">
+        <span class="mc-when">Then &middot; Thursday 31 December</span>
         <h3>New Era</h3>
         <p class="mc-with">New Year&rsquo;s Eve &middot; RSVP only</p>
       </div>
@@ -381,15 +422,13 @@
         <div class="mc-facts"><div><b>Date</b><span>Thursday 31 Dec 2026</span></div><div><b>Time</b><span>3PM onwards</span></div><div><b>Where</b><span>The Grey Room &middot; Gurugram</span></div><div><b>Entry</b><span>RSVP only</span></div></div>
         <p class="addr"><span>G-052, Raheja Vedaanta Tower GHI, Sector 108, Dharampur, near Dwarka Expressway, Gurugram, Haryana</span><a href="https://maps.app.goo.gl/BFbsn7bd8b5uBPsE7" target="_blank" rel="noopener">Open in Maps &rarr;</a></p>
         <p>New Year&rsquo;s Eve on the decks. The last night of the year and the first hours of the next one, in one room.</p>
-        
         <p class="after">More details out soon. Deck slots are limited and go in the order people ask &mdash; RSVP below and we will come back on WhatsApp with your slot and the rest of the details.</p>
       </div>
     </div>
     <div class="also" style="margin-top:18px;">
       <div class="also-body">
         <p class="also-tag">RSVP below &middot; no RSVP, no entry</p>
-        <button type="button" class="also-btn" data-event="Open Decks">
-          RSVP for the night</button>
+        <button type="button" class="also-btn" data-event="Open Decks">RSVP for the night</button>
       </div>
     </div>
   </section>
@@ -479,6 +518,44 @@
   var WHATSAPP_NUMBER = "919311804200";
   var SHEET_ENDPOINT  = "https://script.google.com/macros/s/AKfycbxrOCpE4qbX4s8pcHi2wt3LYliUhLPc9-1doybm3ppGMvZYNitX39Ofb4dK06j6IxHrrQ/exec";
   var MASTERCLASS     = "Masterclass - interest";
+
+  // ---- poster carousel. Swiping is the browser's; this only keeps the dots
+  // and the arrows in step, so it degrades to a plain scroller without JS.
+  document.querySelectorAll("[data-carousel]").forEach(function (box) {
+    var track = box.querySelector(".car-track");
+    var shots = track.querySelectorAll("img");
+    var dots  = box.querySelectorAll(".car-dots button");
+    var prev  = box.querySelector(".car-prev");
+    var next  = box.querySelector(".car-next");
+    var at = 0;
+
+    function go(n) {
+      at = Math.max(0, Math.min(shots.length - 1, n));
+      track.scrollTo({ left: shots[at].offsetLeft - track.offsetLeft, behavior: "smooth" });
+    }
+    function sync() {
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      at = Math.max(0, Math.min(shots.length - 1, i));
+      dots.forEach(function (d, n) {
+        if (n === at) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+      });
+      prev.disabled = at === 0;
+      next.disabled = at === shots.length - 1;
+    }
+    var waiting;
+    track.addEventListener("scroll", function () {
+      clearTimeout(waiting); waiting = setTimeout(sync, 70);
+    });
+    prev.addEventListener("click", function () { go(at - 1); });
+    next.addEventListener("click", function () { go(at + 1); });
+    dots.forEach(function (d, n) { d.addEventListener("click", function () { go(n); }); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); }
+      if (e.key === "ArrowLeft")  { e.preventDefault(); go(at - 1); }
+    });
+    track.tabIndex = 0;
+    sync();
+  });
 
   // the two undated blocks preselect themselves in the form
   document.querySelectorAll(".also-btn").forEach(function (btn) {
